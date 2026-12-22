@@ -11,7 +11,7 @@ for (let row = 0; row < 8; row++) {
     const square = document.createElement("div");
     square.classList.add("square");
 
-    if ((row + col) % 2 === 0) {
+    if ((col + row) % 2 === 0) {
       square.classList.add("light");
     } else {
       square.classList.add("dark");
