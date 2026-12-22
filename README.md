@@ -56,3 +56,55 @@ title.after(board);
    Adding the row and column indices and checking for evenness is what produces the classic alternating pattern — neighbors always differ by one, so they always flip color.
 
 The board is laid out as a CSS grid with eight fixed `60px` columns and rows. Squares are `whitesmoke` (light) and `black` (dark).
+
+## CSS Explain
+
+1. **Reset and Layout** --- reset entire box-sizing, margin, and padding. set the the page height to match the screen height, and define the body latout into flex-column and center the aigment of the childern
+
+```css
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: white;
+}
+```
+
+2. **Chess Grid Layout** --- create the 8x8 chess layput
+
+```css
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 60px);
+  grid-template-rows: repeat(8, 60px);
+  border: 2px solid gray;
+}
+```
+
+![Chess 8x8 Layout](snapshot2.png)
+
+3. **Chess Board Dark and Light Square**
+
+```css
+.square {
+  width: 60px;
+  height: 60px;
+}
+
+.light {
+  background-color: whitesmoke;
+}
+
+.dark {
+  background-color: black;
+}
+```
