@@ -1,5 +1,5 @@
 const title = document.createElement("h1");
-title.textContent = "Chess";
+title.textContent = "Chessboard";
 
 document.body.prepend(title);
 
@@ -21,4 +21,4 @@ for (let row = 0; row < 8; row++) {
   }
 }
 
-document.body.prepend(board);
+title.after(board);
