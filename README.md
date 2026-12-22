@@ -1,0 +1,36 @@
+# Chessboard
+
+A learning project about **HTML DOM manipulation** — building an 8×8 chessboard entirely from JavaScript with `document.createElement()`. The HTML body starts out completely empty; every element on the page is created, styled, and inserted at runtime.
+
+![Chessboard rendered in the browser](snapshot.png)
+
+## DOM concepts covered
+
+| Concept                         | Where it's used                                                         |
+| ------------------------------- | ----------------------------------------------------------------------- |
+| `document.createElement()`      | Creates the `<h1>` title, the `.board` container, and every `.square`   |
+| `textContent`                   | Sets the heading text to "Chessboard"                                   |
+| `className` / `classList.add()` | Assigns the board's class and toggles `.light` / `.dark` on each square |
+| `appendChild()`                 | Places each square inside the board container                           |
+| `prepend()`                     | Inserts the title at the very top of `<body>`                           |
+| `after()`                       | Inserts the board immediately after the title                           |
+
+## How it works
+
+`index.html` only loads `style.css` and `script.js`. Everything visible is built in `script.js`:
+
+1. **Title** — an `<h1>` is created and prepended to `<body>`.
+2. **Board** — a `.board` container is created and placed right after the title with `title.after(board)`.
+3. **Squares** — a nested `row` × `col` loop creates 64 `.square` elements. Each one is colored by parity:
+
+   ```js
+   if ((col + row) % 2 === 0) {
+     square.classList.add("light");
+   } else {
+     square.classList.add("dark");
+   }
+   ```
+
+   Adding the row and column indices and checking for evenness is what produces the classic alternating pattern — neighbors always differ by one, so they always flip color.
+
+The board is laid out as a CSS grid with eight fixed `60px` columns and rows. Squares are `whitesmoke` (light) and `black` (dark).
