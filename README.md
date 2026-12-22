@@ -20,14 +20,36 @@ A learning project about **HTML DOM manipulation** — building an 8×8 chessboa
 `index.html` only loads `style.css` and `script.js`. Everything visible is built in `script.js`:
 
 1. **Title** — an `<h1>` is created and prepended to `<body>`.
+
+```js
+const title = document.createElement("h1");
+title.textContent = "Chessboard
+```
+
 2. **Board** — a `.board` container is created and placed right after the title with `title.after(board)`.
+
+```js
+const board = document.createElement("div");
+board.className = "board";
+title.after(board);
+```
+
 3. **Squares** — a nested `row` × `col` loop creates 64 `.square` elements. Each one is colored by parity:
 
    ```js
-   if ((col + row) % 2 === 0) {
-     square.classList.add("light");
-   } else {
-     square.classList.add("dark");
+   for (let row = 0; row < 8; row++) {
+     for (let col = 0; col < 8; col++) {
+       const square = document.createElement("div");
+       square.classList.add("square");
+
+       if ((col + row) % 2 === 0) {
+         square.classList.add("light");
+       } else {
+         square.classList.add("dark");
+       }
+
+       board.appendChild(square);
+     }
    }
    ```
 
