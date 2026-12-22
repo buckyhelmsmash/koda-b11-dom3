@@ -24,6 +24,7 @@ A learning project about **HTML DOM manipulation** — building an 8×8 chessboa
 ```js
 const title = document.createElement("h1");
 title.textContent = "Chessboard
+document.body.prepend(title);
 ```
 
 2. **Board** — a `.board` container is created and placed right after the title with `title.after(board)`.
