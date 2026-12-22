@@ -23,5 +23,12 @@ body {
 .square {
     width: 60px;
     height: 60px;
-    border: 2px solid slategray;
+}
+
+.light {
+    background-color: whitesmoke;
+}
+
+.dark {
+    background-color: black;
 }

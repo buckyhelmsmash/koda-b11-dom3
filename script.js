@@ -1,11 +1,24 @@
 const title = document.createElement("h1");
 title.textContent = "Chess";
 
-document.body.append(title);
+document.body.prepend(title);
 
 const board = document.createElement("div");
 board.className = "board";
-document.body.appendChild(board);
-const square = document.createElement("div");
-square.classList.add("square");
-board.appendChild(square);
+
+for (let row = 0; row < 8; row++) {
+  for (let col = 0; col < 8; col++) {
+    const square = document.createElement("div");
+    square.classList.add("square");
+
+    if ((row + col) % 2 === 0) {
+      square.classList.add("light");
+    } else {
+      square.classList.add("dark");
+    }
+
+    board.appendChild(square);
+  }
+}
+
+document.body.prepend(board);
